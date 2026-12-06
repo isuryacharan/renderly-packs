@@ -1,0 +1,31 @@
+{
+  "id": "dream-glow",
+  "name": "Dream Glow",
+  "description": "A soft, milky diffusion: highlights bloom into a tinted haze and the shadows lift, like a mist filter on the lens.",
+  "category": "light",
+  "tags": ["glow", "dreamy", "diffusion", "mist", "soft", "bloom"],
+  "slot": "stylize",
+  "shader": "glsl300es",
+  "params": [
+    { "key": "intensity", "type": "range", "min": 0, "max": 1, "default": 0.5 },
+    { "key": "blur", "type": "range", "min": 0, "max": 1, "default": 0.6 },
+    { "key": "tint", "type": "color", "default": "#ffe4ee" },
+    { "key": "fade", "type": "range", "min": 0, "max": 1, "default": 0.4, "label": "Lifted shadows", "description": "Lifts the blacks into a soft haze." }
+  ],
+  "uniforms": {
+    "u_gain": "intensity * 2.4",
+    "u_step": "mix(1.2, 3.0, blur)",
+    "u_lift": "fade * 0.25"
+  },
+  "targets": [{ "name": "glow", "scale": 0.25, "pingPong": true }],
+  "passes": [
+        { "frag": "seed.frag", "inputs": ["source"], "target": "glow" },
+    { "frag": "blur.frag", "inputs": ["glow"], "target": "glow", "uniforms": { "u_dx": "1.0", "u_dy": "0.0" } },
+    { "frag": "blur.frag", "inputs": ["glow"], "target": "glow", "uniforms": { "u_dx": "0.0", "u_dy": "1.0" } },
+    { "frag": "blur.frag", "inputs": ["glow"], "target": "glow", "uniforms": { "u_dx": "1.0", "u_dy": "0.0" } },
+    { "frag": "blur.frag", "inputs": ["glow"], "target": "glow", "uniforms": { "u_dx": "0.0", "u_dy": "1.0" } },
+    { "frag": "blur.frag", "inputs": ["glow"], "target": "glow", "uniforms": { "u_dx": "1.0", "u_dy": "0.0" } },
+    { "frag": "blur.frag", "inputs": ["glow"], "target": "glow", "uniforms": { "u_dx": "0.0", "u_dy": "1.0" } },
+    { "frag": "dream-glow.frag", "inputs": ["source", "glow"], "target": "out" }
+  ]
+}

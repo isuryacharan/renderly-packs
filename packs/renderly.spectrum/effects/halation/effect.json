@@ -1,0 +1,28 @@
+{
+  "id": "halation",
+  "name": "Halation",
+  "description": "The warm red glow film shows around bright lights, where light scatters back through the film base.",
+  "category": "film",
+  "tags": ["halation", "glow", "film", "highlights", "cinematic"],
+  "slot": "stylize",
+  "shader": "glsl300es",
+  "params": [
+    { "key": "intensity", "type": "range", "min": 0, "max": 1, "default": 0.6 },
+    { "key": "threshold", "type": "range", "min": 0, "max": 1, "default": 0.6, "description": "How bright a part of the picture must be to glow." },
+    { "key": "radius", "type": "range", "min": 0, "max": 1, "default": 0.5 },
+    { "key": "color", "type": "color", "default": "#ff4d1f" }
+  ],
+  "uniforms": {
+    "u_gain": "intensity * 24.0",
+    "u_step": "mix(0.75, 2.5, radius)"
+  },
+  "targets": [{ "name": "glow", "scale": 0.5, "pingPong": true }],
+  "passes": [
+        { "frag": "bright.frag", "inputs": ["source"], "target": "glow" },
+    { "frag": "blur.frag", "inputs": ["glow"], "target": "glow", "uniforms": { "u_dx": "1.0", "u_dy": "0.0" } },
+    { "frag": "blur.frag", "inputs": ["glow"], "target": "glow", "uniforms": { "u_dx": "0.0", "u_dy": "1.0" } },
+    { "frag": "blur.frag", "inputs": ["glow"], "target": "glow", "uniforms": { "u_dx": "1.0", "u_dy": "0.0" } },
+    { "frag": "blur.frag", "inputs": ["glow"], "target": "glow", "uniforms": { "u_dx": "0.0", "u_dy": "1.0" } },
+    { "frag": "halation.frag", "inputs": ["source", "glow"], "target": "out" }
+  ]
+}

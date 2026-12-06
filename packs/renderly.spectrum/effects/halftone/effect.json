@@ -1,0 +1,22 @@
+{
+  "id": "halftone",
+  "name": "Halftone",
+  "description": "Prints the picture as a screen of dots, in one ink on paper or in three overlapping inks at their own screen angles, like a comic or a newspaper.",
+  "category": "pattern",
+  "tags": ["halftone", "print", "comic", "dots", "pop-art", "newspaper"],
+  "slot": "stylize",
+  "shader": "glsl300es",
+  "params": [
+    { "key": "mode", "type": "select", "default": "ink", "options": [
+      { "value": "ink", "label": "One ink" },
+      { "value": "inks", "label": "Three inks" }
+    ] },
+    { "key": "size", "type": "range", "min": 3, "max": 40, "default": 14, "step": 0.5, "unit": "px", "description": "Distance between dots, in pixels of a 1080-line picture (never under 4 pixels)." },
+    { "key": "angle", "type": "angle", "default": 45, "min": -90, "max": 90 },
+    { "key": "color", "type": "color", "default": "#1c1a2e", "label": "Ink" },
+    { "key": "secondaryColor", "type": "color", "default": "#f4eddc", "label": "Paper" },
+    { "key": "intensity", "type": "range", "min": 0, "max": 1, "default": 1 }
+  ],
+  "uniforms": { "u_cell": "max(4.0, size * height / 1080.0)" },
+  "passes": [{ "frag": "halftone.frag", "inputs": ["source"], "target": "out" }]
+}

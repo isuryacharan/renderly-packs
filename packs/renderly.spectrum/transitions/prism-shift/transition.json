@@ -1,0 +1,21 @@
+{
+  "id": "prism-shift",
+  "name": "Prism Shift",
+  "description": "The colours change over one after another, red, then green, then blue, each sliding apart and back as it goes: a rainbow-edged dissolve.",
+  "category": "dissolve",
+  "tags": ["prism", "rgb", "chromatic", "split", "dissolve", "rainbow"],
+  "shader": "glsl300es",
+  "defaultDuration": 0.8,
+  "overlap": true,
+  "easing": "easeInOut",
+  "params": [
+    { "key": "amount", "type": "range", "min": 0, "max": 1, "default": 0.5, "description": "How far the colours slide apart halfway through." },
+    { "key": "angle", "type": "angle", "default": 0, "min": -180, "max": 180 },
+    { "key": "spread", "type": "range", "min": 0, "max": 1, "default": 0.5, "description": "How far apart in time the three colours change over." }
+  ],
+  "uniforms": {
+    "u_shift": "amount * 0.05",
+    "u_stagger": "spread * 0.6"
+  },
+  "passes": [{ "frag": "prism-shift.frag", "inputs": ["from", "to"], "target": "out" }]
+}

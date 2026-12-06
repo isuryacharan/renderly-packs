@@ -1,0 +1,23 @@
+{
+  "format": "renderly-pack",
+  "formatVersion": 1,
+  "id": "renderly.spectrum",
+  "version": "1.0.0",
+  "name": "Spectrum",
+  "description": "Light, colour and pattern: film halation, a dreamy glow, prism dispersion, light sweeps, a kaleidoscope and halftone print, with three transitions to match.",
+  "author": { "name": "Renderly contributors", "url": "https://github.com/isuryacharan/Renderly" },
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/isuryacharan/renderly-packs",
+  "requires": { "renderly": ">=1.0", "inputs": [] },
+  "items": [
+    { "type": "effect", "path": "effects/halation/effect.json" },
+    { "type": "effect", "path": "effects/dream-glow/effect.json" },
+    { "type": "effect", "path": "effects/prism/effect.json" },
+    { "type": "effect", "path": "effects/light-sweep/effect.json" },
+    { "type": "effect", "path": "effects/halftone/effect.json" },
+    { "type": "effect", "path": "effects/kaleidoscope/effect.json" },
+    { "type": "transition", "path": "transitions/prism-shift/transition.json" },
+    { "type": "transition", "path": "transitions/light-burst/transition.json" },
+    { "type": "transition", "path": "transitions/ripple/transition.json" }
+  ]
+}
