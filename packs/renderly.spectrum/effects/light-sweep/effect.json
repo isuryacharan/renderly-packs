@@ -1,0 +1,23 @@
+{
+  "id": "light-sweep",
+  "name": "Light Sweep",
+  "description": "A band of light glides across the clip and repeats, catching only the clip itself: a shine for titles, logos and product shots. One sweep at most every half second.",
+  "category": "light",
+  "tags": ["shine", "sweep", "glint", "logo", "title", "reflection"],
+  "slot": "stylize",
+  "shader": "glsl300es",
+  "params": [
+    { "key": "intensity", "type": "range", "min": 0, "max": 1, "default": 0.7 },
+    { "key": "angle", "type": "angle", "default": 25, "min": -180, "max": 180 },
+    { "key": "size", "type": "range", "min": 0, "max": 1, "default": 0.45 },
+    { "key": "interval", "type": "range", "min": 0.5, "max": 10, "default": 2, "step": 0.1, "unit": "s", "label": "Repeat every", "description": "Seconds from the start of one sweep to the start of the next." },
+    { "key": "offset", "type": "range", "min": 0, "max": 1, "default": 0, "description": "Where in its cycle the sweep starts, so clips side by side need not shine together." },
+    { "key": "color", "type": "color", "default": "#ffffff" }
+  ],
+  "uniforms": {
+    "u_gain": "intensity * 1.4",
+    "u_width": "mix(0.03, 0.35, size)",
+    "u_pos": "mix(-1.0 - 2.0 * mix(0.03, 0.35, size), 1.0 + 2.0 * mix(0.03, 0.35, size), smoothstep(0.0, 1.0, clamp(mod(time / interval + offset, 1.0) / min(1.0, 1.2 / interval), 0.0, 1.0)))"
+  },
+  "passes": [{ "frag": "light-sweep.frag", "inputs": ["source"], "target": "out" }]
+}

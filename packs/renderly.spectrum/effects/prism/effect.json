@@ -1,0 +1,15 @@
+{
+  "id": "prism",
+  "name": "Prism",
+  "description": "Splits the picture into a spectrum that fans out from a point, like light through a glass prism: clean at the centre, rainbow-edged towards the frame.",
+  "category": "light",
+  "tags": ["prism", "spectrum", "rainbow", "dispersion", "chromatic", "lens"],
+  "slot": "stylize",
+  "shader": "glsl300es",
+  "params": [
+    { "key": "amount", "type": "range", "min": 0, "max": 1, "default": 0.4 },
+    { "key": "center", "type": "point", "default": [0.5, 0.5] }
+  ],
+  "uniforms": { "u_disp": "amount * 0.06" },
+  "passes": [{ "frag": "prism.frag", "inputs": ["source"], "target": "out" }]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "light-burst",
+  "name": "Light Burst",
+  "description": "The picture blooms into a burst of light and the incoming clip comes out of it, as if the lens were caught by the sun. One soft flash per transition.",
+  "category": "light",
+  "tags": ["flash", "bloom", "light", "exposure", "glow", "burst"],
+  "shader": "glsl300es",
+  "defaultDuration": 0.7,
+  "overlap": true,
+  "easing": "easeInOut",
+  "params": [
+    { "key": "intensity", "type": "range", "min": 0, "max": 1, "default": 0.7 },
+    { "key": "color", "type": "color", "default": "#fff2df" }
+  ],
+  "uniforms": {
+    "u_gain": "intensity",
+    "u_flash": "pow(sin(PI * clamp(progress, 0.0, 1.0)), 2.0)"
+  },
+  "targets": [{ "name": "glow", "scale": 0.25, "pingPong": true }],
+  "passes": [
+    { "frag": "seed.frag", "inputs": ["from", "to"], "target": "glow" },
+    { "frag": "blur.frag", "inputs": ["glow"], "target": "glow", "uniforms": { "u_dx": "1.0", "u_dy": "0.0" } },
+    { "frag": "blur.frag", "inputs": ["glow"], "target": "glow", "uniforms": { "u_dx": "0.0", "u_dy": "1.0" } },
+    { "frag": "blur.frag", "inputs": ["glow"], "target": "glow", "uniforms": { "u_dx": "1.0", "u_dy": "0.0" } },
+    { "frag": "blur.frag", "inputs": ["glow"], "target": "glow", "uniforms": { "u_dx": "0.0", "u_dy": "1.0" } },
+    { "frag": "light-burst.frag", "inputs": ["from", "to", "glow"], "target": "out" }
+  ]
+}
