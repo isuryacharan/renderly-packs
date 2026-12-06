@@ -27,7 +27,7 @@ concurrency:
 
 env:
   RENDERLY_REPOSITORY: isuryacharan/Renderly
-  RENDERLY_REF: main # pin to a commit before going live
+  RENDERLY_REF: 0a9166454cfa1952e12270ceeea06b7b559d554e # Renderly main, 2026-12-06 (pull request 46)
 
 jobs:
   publish:
