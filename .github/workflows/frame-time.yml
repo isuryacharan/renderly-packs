@@ -19,7 +19,7 @@ permissions:
 
 env:
   RENDERLY_REPOSITORY: isuryacharan/Renderly
-  RENDERLY_REF: 0a9166454cfa1952e12270ceeea06b7b559d554e # Renderly main, 2026-12-06 (pull request 46)
+  RENDERLY_REF: d01b18f0708604633962fd02b2676c252ba97b36 # Renderly main, 2026-12-07 (pull request 50)
 
 jobs:
   frame-time:

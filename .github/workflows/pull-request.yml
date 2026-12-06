@@ -19,7 +19,7 @@ permissions:
 env:
   # The Renderly commit whose `renderly-pack` the registry trusts. Raised by a reviewed pull request.
   RENDERLY_REPOSITORY: isuryacharan/Renderly
-  RENDERLY_REF: 0a9166454cfa1952e12270ceeea06b7b559d554e # Renderly main, 2026-12-06 (pull request 46)
+  RENDERLY_REF: d01b18f0708604633962fd02b2676c252ba97b36 # Renderly main, 2026-12-07 (pull request 50)
 
 jobs:
   check:
@@ -58,7 +58,6 @@ jobs:
           --frame-time skip
           --browser chrome
           --out out
-          --preview-base "https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
       # The comment and previews go to post-comment.yml even when a check failed.
       - name: Keep the comment
         if: always()
