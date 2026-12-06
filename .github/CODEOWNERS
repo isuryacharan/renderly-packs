@@ -1,0 +1,4 @@
+# Changes to the registry's settings (CDN, signing keys, limits) and to the workflows need the
+# owner's review (REVIEWERS.md).
+/registry.json @isuryacharan
+/.github/ @isuryacharan
